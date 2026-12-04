@@ -10,9 +10,8 @@ destacado: true
 
 ## Problema
 
-Los clientes tenían que contactar directamente a la empresa para conocer el
-estado de su saldo, cuota o mora, y las notificaciones de pago se gestionaban de
-forma poco automatizada, lo que generaba consultas repetitivas para el equipo.
+TODO: Juan completa el problema que motivó este desarrollo (notificaciones de pago
+y consultas de saldo, cuota y mora).
 
 ## Solución
 
@@ -30,8 +29,6 @@ máquina de estados.
 
 ## Impacto
 
-Los clientes pueden resolver por su cuenta consultas frecuentes por WhatsApp, lo
-que reduce la carga de atención repetitiva del equipo y acelera la comunicación
-de información de pagos.
+TODO: Juan completa el impacto cualitativo del chatbot y las notificaciones.
 
 <!-- TODO: Juan, revisa el año exacto y el rol que desempeñaste en este proyecto. -->

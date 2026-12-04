@@ -10,15 +10,14 @@ destacado: false
 
 ## Problema
 
-Las hojas contables se llenaban de forma manual cruzando datos contra el sistema
-de recaudo, un proceso lento y expuesto a errores de digitación o de conciliación
-entre fuentes.
+TODO: Juan completa el problema que motivó esta aplicación (cruce y llenado de
+hojas contables contra el sistema de recaudo).
 
 ## Solución
 
 Desarrollé una aplicación de escritorio en Python que cruza y completa las hojas
-contables de manera automática contra el sistema de recaudo. La calidad del
-código se verifica de forma continua con SonarCloud.
+contables contra el sistema de recaudo. La calidad del código se verifica con
+SonarCloud.
 
 ## Tecnologías
 
@@ -27,8 +26,6 @@ código se verifica de forma continua con SonarCloud.
 
 ## Impacto
 
-Se redujo el trabajo manual de conciliación y el riesgo de errores al cruzar
-información contable, y se mantiene un estándar de calidad del código con
-revisión continua.
+TODO: Juan completa el impacto cualitativo de la aplicación.
 
 <!-- TODO: Juan, revisa el año exacto y el rol que desempeñaste en este proyecto. -->
