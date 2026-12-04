@@ -2,7 +2,7 @@
 titulo: "Reconocimiento de señas LSC5"
 resumen: "Clasificación de señas aisladas de Lengua de Señas Colombiana con modelos temporales (TCN) y validación LOSO."
 categoria: universidad
-stack: ["Python", "TCN"]
+stack: ["TCN"]
 rol: "TODO: rol de Juan en el reto"
 anio: 2026
 enlaces:
@@ -25,12 +25,9 @@ mejorar la generalización entre sujetos.
 
 ## Tecnologías
 
-- Python
 - Modelos temporales TCN
-<!-- TODO: Juan completa el stack (librerías, frameworks y hardware de entrenamiento). -->
+<!-- TODO: Juan completa el stack (lenguajes, librerías, frameworks y hardware de entrenamiento). -->
 
 ## Impacto
 
-Aporte a una tarea de accesibilidad que busca facilitar la comunicación en
-Lengua de Señas Colombiana. <!-- TODO: Juan completa resultados cualitativos y
-reconocimientos del reto si los hubo. -->
+<!-- TODO: Juan completa el impacto cualitativo del reto. -->

@@ -29,6 +29,4 @@ equipo (EAV03).
 
 ## Impacto
 
-Experiencia de desarrollo en un entorno colaborativo tipo fábrica de software,
-con prácticas de calidad e integración continua. <!-- TODO: Juan completa el
-impacto y los resultados de los sprints. -->
+<!-- TODO: Juan completa el impacto y los resultados de los sprints. -->

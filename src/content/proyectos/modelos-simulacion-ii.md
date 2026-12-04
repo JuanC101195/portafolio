@@ -2,7 +2,7 @@
 titulo: "Modelos y Simulación II"
 resumen: "Proyecto de aula: modelo de mora en leasing de motos y ranking de gestión."
 categoria: universidad
-stack: ["TODO: completar stack"]
+stack: []
 rol: "TODO: rol de Juan"
 anio: 2026
 destacado: false
@@ -25,6 +25,4 @@ caracterizar perfiles de riesgo y proponer un ranking de gestión de la cartera.
 
 ## Impacto
 
-Ejercicio académico que aplica modelado y simulación a un problema real de
-gestión de cartera, en un contexto de aula. <!-- TODO: Juan completa el impacto
-cualitativo y la retroalimentación del curso. -->
+<!-- TODO: Juan completa el impacto cualitativo y la retroalimentación del curso. -->
