@@ -5,7 +5,7 @@ categoria: universidad
 stack: ["Azure DevOps"]
 rol: "TODO: rol de Juan en el equipo"
 anio: 2026
-destacado: true
+destacado: false
 ---
 
 ## Problema
