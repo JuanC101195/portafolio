@@ -1,10 +1,56 @@
 ---
-// Obrero C: reemplazar este contenido por la sección de habilidades real.
-// Solo habilidades que respalden los proyectos del BRIEF; no inventar niveles ni años.
+// Sección de habilidades del inicio. Solo tecnologías que respaldan los
+// proyectos del BRIEF; sin niveles, porcentajes ni años de experiencia.
+const categorias = [
+  {
+    nombre: 'Desarrollo',
+    tecnologias: [
+      'Astro',
+      'WordPress',
+      'Android',
+      'Kotlin',
+      'Jetpack Compose',
+      'Python',
+      'Flask',
+      'Java',
+      'Spring Boot',
+      'API REST',
+    ],
+  },
+  {
+    nombre: 'Datos',
+    tecnologias: ['Power BI', 'MySQL', 'Backtesting'],
+  },
+  {
+    nombre: 'IA',
+    tecnologias: ['Modelos temporales (TCN)'],
+  },
+  {
+    nombre: 'Nube y herramientas',
+    tecnologias: ['Azure', 'Azure DevOps', 'Cloudflare', 'SonarCloud', 'n8n'],
+  },
+];
 ---
 <section class="seccion alt" id="habilidades" aria-labelledby="habilidades-titulo">
   <div class="contenedor">
     <h2 id="habilidades-titulo">Habilidades</h2>
-    <p>TODO: lista de habilidades (pendiente Obrero C).</p>
+    {categorias.map((cat) => (
+      <div class="habilidad">
+        <h3>{cat.nombre}</h3>
+        <ul class="etiquetas">
+          {cat.tecnologias.map((t) => <li class="etiqueta">{t}</li>)}
+        </ul>
+      </div>
+    ))}
   </div>
 </section>
+
+<style>
+  .habilidad + .habilidad {
+    margin-top: 1.25rem;
+  }
+  .habilidad h3 {
+    font-size: 1rem;
+    margin: 0 0 0.5rem;
+  }
+</style>
