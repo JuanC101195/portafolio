@@ -3,7 +3,7 @@ titulo: "Intelligence Trading Platform"
 resumen: "Plataforma de trading algorítmico con MetaTrader 5, datos macroeconómicos (FRED) y backtesting con criterios de aprobación estrictos."
 categoria: personal
 stack: ["MetaTrader 5", "FRED"]
-rol: "Desarrollador"
+rol: "TODO: rol de Juan"
 anio: 2026
 enlaces:
   repo: "https://github.com/JuanC101195/Macro-Intelligence-Risk-Automation"
@@ -12,24 +12,21 @@ destacado: true
 
 ## Problema
 
-Evaluar estrategias de trading algorítmico sin una forma automatizada y rigurosa
-de comprobar si una idea funciona antes de ponerla en operación.
+TODO: Juan describe el problema que resuelve la plataforma.
 
 ## Solución
 
-Una plataforma que conecta MetaTrader 5 con datos macroeconómicos de FRED y
-ejecuta backtesting bajo criterios de aprobación estrictos, de modo que cada
-estrategia deba superar umbrales definidos antes de considerarse viable.
+Plataforma de trading algorítmico que usa MetaTrader 5 y datos macroeconómicos
+de FRED, con backtesting bajo criterios de aprobación estrictos.
 
 <!-- TODO: Juan confirma el año de inicio del proyecto. -->
 
 ## Tecnologías
 
-- MetaTrader 5 para la conexión al mercado y ejecución.
-- FRED como fuente de datos macroeconómicos.
-- Backtesting con criterios de aprobación definidos.
+- MetaTrader 5.
+- FRED (datos macroeconómicos).
+- Backtesting.
 
 ## Impacto
 
-Un flujo de trabajo disciplinado para validar estrategias antes de arriesgar
-capital, reduciendo decisiones tomadas a ciegas o por prueba y error.
+TODO: Juan describe el impacto cualitativo.
