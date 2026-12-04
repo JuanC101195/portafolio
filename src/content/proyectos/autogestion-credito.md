@@ -1,23 +1,25 @@
 ---
 titulo: "App de autogestión de crédito"
-resumen: "App Android con Jetpack Compose y API en Azure, con autenticación PKCE y passkeys (FIDO2)."
+resumen: "Aplicación Android que permite a los usuarios gestionar su crédito de forma autónoma, con autenticación segura sin contraseñas mediante PKCE y passkeys (FIDO2)."
 categoria: universidad
 stack: ["Android", "Jetpack Compose", "Azure", "PKCE", "FIDO2"]
-rol: "TODO: rol de Juan en el grupo"
+rol: "Integrante del equipo"
 anio: 2026
 destacado: true
 ---
 
-## Problema
+## Reto
 
-Aplicación de autogestión de crédito para dispositivos Android. <!-- TODO: Juan
-completa el problema que resuelve la app. -->
+Construir una aplicación móvil de autogestión de crédito que permitiera al usuario
+consultar y gestionar su información de forma autónoma, cuidando especialmente la
+seguridad del acceso.
 
-## Solución
+## Qué construí
 
 Aplicación Android desarrollada con Jetpack Compose que se comunica con una API
 desplegada en Azure. La autenticación usa PKCE y passkeys (FIDO2) para ofrecer un
-inicio de sesión seguro y sin contraseñas. Trabajo en equipo (Grupo 04).
+inicio de sesión seguro y sin contraseñas. Desarrollada en equipo como parte del
+Grupo 04 del curso de Computación Móvil de la UdeA.
 
 ## Tecnologías
 
@@ -27,6 +29,7 @@ inicio de sesión seguro y sin contraseñas. Trabajo en equipo (Grupo 04).
 - PKCE
 - Passkeys (FIDO2)
 
-## Impacto
+## Resultado
 
-<!-- TODO: Juan completa el impacto cualitativo y la retroalimentación recibida. -->
+Una aplicación funcional que demuestra el flujo completo de autogestión con un
+acceso moderno y sin contraseñas, resultado del trabajo coordinado del equipo.

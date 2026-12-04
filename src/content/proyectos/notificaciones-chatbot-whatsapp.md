@@ -3,22 +3,22 @@ titulo: "Notificaciones de pago y chatbot de WhatsApp"
 resumen: "Backend que orquesta notificaciones de pago y un chatbot de WhatsApp que responde consultas de saldo, cuota y mora mediante una máquina de estados."
 categoria: empresa
 stack: ["Java", "Spring Boot", "n8n", "Azure"]
-rol: "TODO: rol de Juan"
+rol: "Desarrollo"
 anio: 2026
 destacado: true
 ---
 
-## Problema
+## Reto
 
-TODO: Juan completa el problema que motivó este desarrollo (notificaciones de pago
-y consultas de saldo, cuota y mora).
+Automatizar el envío de notificaciones de pago y permitir que los clientes
+consulten su saldo, cuota y mora de forma autónoma a través de WhatsApp.
 
-## Solución
+## Qué construí
 
-Desarrollé un backend en Java con Spring Boot desplegado en Azure, orquestado con
-n8n, que envía notificaciones de pago y alimenta un chatbot de WhatsApp. El
-chatbot responde consultas de saldo, cuota y mora guiando la conversación con una
-máquina de estados.
+Backend en Java con Spring Boot desplegado en Azure, orquestado con n8n, que
+envía notificaciones de pago y alimenta un chatbot de WhatsApp. El chatbot
+responde consultas de saldo, cuota y mora guiando la conversación con una máquina
+de estados.
 
 ## Tecnologías
 
@@ -27,8 +27,8 @@ máquina de estados.
 - Azure como plataforma de despliegue
 - Máquina de estados para el flujo de conversación del chatbot
 
-## Impacto
+## Resultado
 
-TODO: Juan completa el impacto cualitativo del chatbot y las notificaciones.
-
-<!-- TODO: Juan, revisa el año exacto y el rol que desempeñaste en este proyecto. -->
+Un canal de comunicación automatizado que acerca las notificaciones y las
+consultas más frecuentes a los clientes, reduciendo la intervención manual en
+esas gestiones.

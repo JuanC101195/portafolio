@@ -1,24 +1,25 @@
 ---
 titulo: "Tableros de Power BI (SIGEBS)"
-resumen: "Balanced scorecard de operación, recaudo, flota y cartera para la operación de Motos del Caribe, con fichas técnicas de indicadores y publicación mediante gateway."
+resumen: "Cuadro de mando integral de operación, recaudo, flota y cartera para una empresa de movilidad, con fichas técnicas de indicadores y publicación mediante gateway."
 categoria: empresa
 stack: ["Power BI", "MySQL"]
-rol: "TODO: rol de Juan"
+rol: "Desarrollo"
 anio: 2026
 destacado: true
 ---
 
-## Problema
+## Reto
 
-TODO: Juan completa el problema que motivó este tablero (fuentes de información y
-necesidad de un cuadro de mando de operación, recaudo, flota y cartera).
+Consolidar en un único cuadro de mando la información de operación, recaudo,
+flota y cartera que la operación manejaba dispersa, para facilitar su lectura y
+seguimiento.
 
-## Solución
+## Qué construí
 
-Construí tableros de Power BI que funcionan como un cuadro de mando integral
-sobre una base de datos, conectando las fuentes de información y publicando los
-reportes mediante un gateway. Cada indicador cuenta con su ficha técnica,
-siguiendo estándares de definición y documentación.
+Tableros de Power BI que funcionan como un cuadro de mando integral sobre una base
+de datos MySQL, conectando las fuentes de información y publicando los reportes
+mediante un gateway. Cada indicador cuenta con su ficha técnica, siguiendo
+estándares de definición y documentación.
 
 ## Tecnologías
 
@@ -26,8 +27,7 @@ siguiendo estándares de definición y documentación.
 - MySQL como fuente de datos
 - Gateway de publicación de reportes
 
-## Impacto
+## Resultado
 
-TODO: Juan completa el impacto cualitativo del tablero.
-
-<!-- TODO: Juan, revisa el año exacto y el rol que desempeñaste en este proyecto. -->
+Una vista consolidada y documentada de la operación que apoya el seguimiento
+periódico de los indicadores de la empresa.
