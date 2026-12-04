@@ -3,29 +3,29 @@ titulo: "Sitio web Grupo G&E"
 resumen: "Sitio web de una consultora geotécnica construido en WordPress y publicado por API REST desde un repositorio."
 categoria: personal
 stack: ["WordPress", "API REST"]
-rol: "TODO: rol de Juan"
+rol: "Desarrollo"
 anio: 2026
 enlaces:
   demo: "https://grupogye.com"
 destacado: false
 ---
 
-## Problema
+## Reto
 
-TODO: Juan describe el problema que resuelve el sitio.
+Dar a una consultora geotécnica una presencia web profesional y fácil de
+actualizar, sin depender de la edición manual en el panel.
 
-## Solución
+## Qué construí
 
-Sitio web en WordPress cuyo contenido se publica por medio de una API REST
-desde un repositorio.
-
-<!-- TODO: Juan confirma el año del proyecto. -->
+Sitio web en WordPress cuyo contenido se publica por medio de una API REST desde
+un repositorio, separando el contenido versionado del despliegue.
 
 ## Tecnologías
 
-- WordPress.
-- API REST.
+- WordPress
+- API REST
 
-## Impacto
+## Resultado
 
-TODO: Juan describe el impacto cualitativo.
+Un sitio en producción (grupogye.com) que mantiene su contenido bajo control de
+versiones y se actualiza de forma programática.
