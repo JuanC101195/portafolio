@@ -1,16 +1,50 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 
-interface Props { proyecto: CollectionEntry<'proyectos'>; }
+interface Props {
+  proyecto: CollectionEntry<'proyectos'>;
+}
+
 const { proyecto } = Astro.props;
-const { titulo, resumen, stack, anio } = proyecto.data;
+const { titulo, resumen, categoria, stack, anio } = proyecto.data;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const metaCategoria: Record<string, { nombre: string; icono: string }> = {
+  universidad: {
+    nombre: 'Universidad',
+    icono:
+      '<path d="M12 3 2 8l10 5 10-5-10-5Z"></path><path d="M6 10.5V16c0 1.1 2.7 2.5 6 2.5s6-1.4 6-2.5v-5.5"></path><path d="M22 8v5"></path>',
+  },
+  empresa: {
+    nombre: 'Empresa',
+    icono:
+      '<rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><path d="M3 12h18"></path>',
+  },
+  personal: {
+    nombre: 'Personal',
+    icono:
+      '<path d="M9 18h6M10 21h4"></path><path d="M12 3a6 6 0 0 0-3.5 10.9c.7.5 1.1 1.3 1.2 2.1h4.6c.1-.8.5-1.6 1.2-2.1A6 6 0 0 0 12 3Z"></path>',
+  },
+};
+
+const meta = metaCategoria[categoria] ?? metaCategoria.personal;
 ---
-<li class="tarjeta">
+
+<li class="tarjeta" data-categoria={categoria} data-revelar>
+  <div class="tarjeta-cabecera">
+    <span class="tarjeta-icono" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={meta.icono} />
+    </span>
+    <span class="tarjeta-meta">{meta.nombre}</span>
+  </div>
   <h3><a href={`${base}/proyectos/${proyecto.id}/`}>{titulo}</a></h3>
-  <p>{resumen}</p>
-  <ul class="etiquetas" aria-label="Tecnologías">
-    {stack.slice(0, 5).map((t) => <li class="etiqueta">{t}</li>)}
-  </ul>
-  <small>{anio}</small>
+  <p class="resumen">{resumen}</p>
+  {stack.length > 0 && (
+    <ul class="etiquetas" aria-label="Tecnologías">
+      {stack.slice(0, 5).map((t) => <li class="etiqueta">{t}</li>)}
+    </ul>
+  )}
+  <div class="tarjeta-pie">
+    <span class="tarjeta-anio" aria-hidden="true">Año {anio}</span>
+  </div>
 </li>

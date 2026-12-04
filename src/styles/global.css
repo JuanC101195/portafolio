@@ -1,24 +1,103 @@
+/* ==========================================================================
+   Portafolio — Juan Esteban Cardozo Rivera
+   Estilos globales (claro / oscuro, tipografía, componentes, responsive).
+   ========================================================================== */
+
 :root {
-  --bg: #ffffff;
-  --bg-alt: #f3f5f9;
-  --text: #1a1f2b;
-  --muted: #4a5568;
+  /* Superficies */
+  --bg: #fbfcfe;
+  --bg-alt: #f1f5fb;
+  --surface: #ffffff;
+  --text: #1b2434;
+  --text-strong: #0d1420;
+  --muted: #4c5a70;
+
+  /* Acento */
   --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --accent-soft: #e3ecff;
   --accent-contrast: #ffffff;
-  --border: #d9dee8;
-  --radius: 10px;
-  --max: 64rem;
+
+  /* Bordes y sombras */
+  --border: #dde4f0;
+  --border-strong: #c4cfdf;
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
+  --shadow-md: 0 10px 28px -12px rgba(16, 24, 40, 0.18);
+
+  /* Categorías */
+  --cat-uni: #2563eb;
+  --cat-uni-soft: #e0eaff;
+  --cat-emp: #0d9488;
+  --cat-emp-soft: #d3f0ec;
+  --cat-per: #7c3aed;
+  --cat-per-soft: #ede5fe;
+
+  /* Base */
+  --radius: 14px;
+  --radius-sm: 9px;
+  --max: 72rem;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-head: 'Sora', 'Inter', system-ui, -apple-system, sans-serif;
+
+  color-scheme: light;
 }
 
+:root[data-theme='dark'] {
+  --bg: #0b1120;
+  --bg-alt: #111a2c;
+  --surface: #151f33;
+  --text: #e6ecf6;
+  --text-strong: #f4f7fc;
+  --muted: #a5b3ca;
+
+  --accent: #7aa2ff;
+  --accent-hover: #9db9ff;
+  --accent-soft: #1c2b4d;
+  --accent-contrast: #0b1120;
+
+  --border: #24324d;
+  --border-strong: #33446a;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 12px 30px -12px rgba(0, 0, 0, 0.6);
+
+  --cat-uni: #6f9bff;
+  --cat-uni-soft: #1b2b52;
+  --cat-emp: #3fd0c3;
+  --cat-emp-soft: #12322f;
+  --cat-per: #b591ff;
+  --cat-per-soft: #2a1b4d;
+
+  color-scheme: dark;
+}
+
+/* Sin atributo de tema explícito: seguir el sistema operativo. */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0f1420;
-    --bg-alt: #171e2e;
-    --text: #e8ecf4;
-    --muted: #aab4c8;
+  :root:not([data-theme='light']) {
+    --bg: #0b1120;
+    --bg-alt: #111a2c;
+    --surface: #151f33;
+    --text: #e6ecf6;
+    --text-strong: #f4f7fc;
+    --muted: #a5b3ca;
+
     --accent: #7aa2ff;
-    --accent-contrast: #0f1420;
-    --border: #2a344a;
+    --accent-hover: #9db9ff;
+    --accent-soft: #1c2b4d;
+    --accent-contrast: #0b1120;
+
+    --border: #24324d;
+    --border-strong: #33446a;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 12px 30px -12px rgba(0, 0, 0, 0.6);
+
+    --cat-uni: #6f9bff;
+    --cat-uni-soft: #1b2b52;
+    --cat-emp: #3fd0c3;
+    --cat-emp-soft: #12322f;
+    --cat-per: #b591ff;
+    --cat-per-soft: #2a1b4d;
+
+    color-scheme: dark;
   }
 }
 
@@ -26,71 +105,362 @@
 
 html { scroll-behavior: smooth; }
 
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  line-height: 1.6;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.65;
   color: var(--text);
   background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-a { color: var(--accent); }
-a:focus-visible, button:focus-visible {
+h1, h2, h3, h4 {
+  font-family: var(--font-head);
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  color: var(--text-strong);
+  margin: 0;
+  font-weight: 700;
+}
+
+p { margin: 0; }
+
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 2px;
+  border-radius: 4px;
 }
 
-h1, h2, h3 { line-height: 1.25; }
+::selection { background: var(--accent); color: var(--accent-contrast); }
 
+/* --------------------------------------------------------------------------
+   Utilidades de maquetación
+   -------------------------------------------------------------------------- */
 .contenedor { width: min(100% - 2rem, var(--max)); margin-inline: auto; }
-.seccion { padding-block: 3rem; }
+.seccion { padding-block: clamp(3rem, 7vw, 5rem); }
 .seccion.alt { background: var(--bg-alt); }
+.titulo-seccion {
+  font-size: clamp(1.6rem, 4vw, 2.25rem);
+  margin-bottom: 1.5rem;
+}
 
+/* --------------------------------------------------------------------------
+   Salto de accesibilidad
+   -------------------------------------------------------------------------- */
 .saltar {
   position: absolute; left: -999px; top: 0;
   background: var(--accent); color: var(--accent-contrast);
-  padding: .5rem 1rem; z-index: 10;
+  padding: 0.75rem 1.25rem; z-index: 100; border-radius: 0 0 var(--radius-sm) 0;
+  text-decoration: none; font-weight: 600;
 }
 .saltar:focus { left: 0; }
 
-/* Cabecera */
-.cabecera { border-bottom: 1px solid var(--border); }
-.cabecera .contenedor {
-  display: flex; flex-wrap: wrap; gap: .75rem 1.5rem;
-  align-items: center; justify-content: space-between; padding-block: 1rem;
+/* --------------------------------------------------------------------------
+   Cabecera
+   -------------------------------------------------------------------------- */
+.cabecera {
+  position: sticky; top: 0; z-index: 50;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: saturate(1.4) blur(10px);
+  border-bottom: 1px solid var(--border);
 }
-.cabecera .marca { font-weight: 700; text-decoration: none; color: var(--text); }
-.cabecera nav ul { display: flex; gap: 1.25rem; list-style: none; margin: 0; padding: 0; }
-.cabecera nav a { text-decoration: none; color: var(--muted); }
-.cabecera nav a:hover { color: var(--accent); }
+.cabecera .contenedor {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; padding-block: 0.75rem;
+}
+.cabecera .marca {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.05rem;
+  text-decoration: none; color: var(--text-strong); white-space: nowrap;
+}
+.cabecera .marca:hover { color: var(--accent); }
 
-.pie { border-top: 1px solid var(--border); padding-block: 1.5rem; color: var(--muted); font-size: .9rem; }
+.cabecera nav ul {
+  display: flex; gap: 0.25rem; list-style: none; margin: 0; padding: 0; align-items: center;
+}
+.cabecera nav a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.75rem;
+  text-decoration: none; color: var(--muted); font-weight: 500; border-radius: var(--radius-sm);
+}
+.cabecera nav a:hover { color: var(--text-strong); background: var(--bg-alt); }
+.cabecera nav a[aria-current='page'] { color: var(--accent); }
 
-/* Tarjetas de proyecto */
+.cabecera-acciones { display: flex; align-items: center; gap: 0.5rem; }
+
+/* Botón de tema */
+.tema-toggle {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; border-radius: var(--radius-sm);
+  border: 1px solid var(--border); background: transparent; color: var(--muted);
+  cursor: pointer; transition: background 0.15s ease, color 0.15s ease;
+}
+.tema-toggle:hover { color: var(--text-strong); background: var(--bg-alt); }
+.tema-toggle .icono-sol, .tema-toggle .icono-luna { width: 20px; height: 20px; }
+.tema-toggle .icono-luna { display: none; }
+:root[data-theme='dark'] .tema-toggle .icono-luna { display: block; }
+:root[data-theme='dark'] .tema-toggle .icono-sol { display: none; }
+
+/* Botón de menú móvil */
+.menu-toggle {
+  display: none;
+  width: 44px; height: 44px; border-radius: var(--radius-sm);
+  border: 1px solid var(--border); background: transparent; color: var(--text);
+  cursor: pointer; align-items: center; justify-content: center;
+}
+.menu-toggle svg { width: 22px; height: 22px; }
+
+/* --------------------------------------------------------------------------
+   Hero
+   -------------------------------------------------------------------------- */
+.hero {
+  padding-block: clamp(3.5rem, 9vw, 7rem) clamp(2.5rem, 6vw, 4rem);
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(60rem 30rem at 85% -10%, var(--accent-soft), transparent 60%),
+    radial-gradient(40rem 24rem at -10% 110%, var(--cat-per-soft), transparent 55%);
+  opacity: 0.9;
+}
+.hero .contenedor { position: relative; }
+.hero-tagline {
+  display: inline-block; font-weight: 600; font-size: 0.9rem;
+  color: var(--accent); background: var(--accent-soft);
+  padding: 0.35rem 0.85rem; border-radius: 999px; margin-bottom: 1.25rem;
+}
+.hero h1 { font-size: clamp(2.25rem, 6.5vw, 3.75rem); max-width: 18ch; }
+.hero-desc {
+  max-width: 46rem; color: var(--muted); font-size: 1.125rem;
+  margin-top: 1.1rem;
+}
+.hero-acciones { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 1.75rem; }
+
+/* --------------------------------------------------------------------------
+   Botones
+   -------------------------------------------------------------------------- */
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: 48px; padding: 0.65rem 1.4rem; border-radius: var(--radius);
+  background: var(--accent); color: var(--accent-contrast);
+  text-decoration: none; font-weight: 600; font-size: 1rem; line-height: 1;
+  transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+.boton:hover { background: var(--accent-hover); }
+.boton:active { transform: translateY(1px); }
+
+.boton-secundario {
+  background: transparent; color: var(--text);
+  border: 1px solid var(--border-strong);
+}
+.boton-secundario:hover { background: var(--bg-alt); border-color: var(--accent); color: var(--accent); }
+
+.boton svg { width: 18px; height: 18px; }
+
+/* --------------------------------------------------------------------------
+   Rejilla y tarjetas de proyecto
+   -------------------------------------------------------------------------- */
 .rejilla {
-  display: grid; gap: 1rem;
+  display: grid; gap: 1.25rem;
   grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
   list-style: none; padding: 0; margin: 0;
 }
+.rejilla.destacadas { grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); }
+
 .tarjeta {
-  background: var(--bg); border: 1px solid var(--border);
-  border-radius: var(--radius); padding: 1.25rem;
-  display: flex; flex-direction: column; gap: .5rem;
+  --cat: var(--accent);
+  --cat-soft: var(--accent-soft);
+  display: flex; flex-direction: column; gap: 0.75rem;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.4rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  position: relative;
 }
-.tarjeta h3 { margin: 0; font-size: 1.1rem; }
-.tarjeta p { margin: 0; color: var(--muted); }
-.etiquetas { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; padding: 0; margin: 0; }
+.tarjeta:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md); border-color: var(--border-strong);
+}
+.tarjeta:focus-within {
+  border-color: var(--accent); box-shadow: var(--shadow-md);
+}
+
+.tarjeta[data-categoria='universidad'],
+.tarjeta-meta[data-categoria='universidad'] { --cat: var(--cat-uni); --cat-soft: var(--cat-uni-soft); }
+.tarjeta[data-categoria='empresa'],
+.tarjeta-meta[data-categoria='empresa'] { --cat: var(--cat-emp); --cat-soft: var(--cat-emp-soft); }
+.tarjeta[data-categoria='personal'],
+.tarjeta-meta[data-categoria='personal'] { --cat: var(--cat-per); --cat-soft: var(--cat-per-soft); }
+
+.tarjeta-cabecera { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; }
+.tarjeta-icono {
+  flex: none; width: 46px; height: 46px; border-radius: var(--radius-sm);
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--cat); background: var(--cat-soft);
+}
+.tarjeta-icono svg { width: 24px; height: 24px; }
+
+.tarjeta-meta {
+  --cat: var(--accent);
+  --cat-soft: var(--accent-soft);
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  font-size: 0.78rem; font-weight: 600; color: var(--cat);
+  background: var(--cat-soft); padding: 0.2rem 0.6rem; border-radius: 999px;
+  white-space: nowrap;
+}
+
+.tarjeta h3 { font-size: 1.15rem; margin-top: 0.15rem; }
+.tarjeta h3 a { color: var(--text-strong); text-decoration: none; }
+.tarjeta h3 a::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius); }
+.tarjeta h3 a:hover { color: var(--accent); }
+
+.tarjeta .resumen { color: var(--muted); font-size: 0.95rem; flex-grow: 1; }
+
+.tarjeta-pie { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-top: auto; }
+.tarjeta-anio { color: var(--muted); font-size: 0.82rem; font-variant-numeric: tabular-nums; }
+
+/* Etiquetas de tecnologías */
+.etiquetas { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; padding: 0; margin: 0; }
 .etiqueta {
-  font-size: .8rem; padding: .1rem .6rem; border-radius: 999px;
-  border: 1px solid var(--border); color: var(--muted);
+  font-size: 0.78rem; font-weight: 500; padding: 0.2rem 0.65rem; border-radius: 999px;
+  color: var(--cat); background: var(--cat-soft);
+}
+.etiquetas-neutras .etiqueta {
+  color: var(--accent); background: var(--accent-soft);
 }
 
-.hero { padding-block: 4rem 3rem; }
-.hero h1 { font-size: clamp(2rem, 6vw, 3rem); margin: 0 0 .5rem; }
-.hero p { max-width: 42rem; color: var(--muted); font-size: 1.1rem; }
+/* --------------------------------------------------------------------------
+   Filtros
+   -------------------------------------------------------------------------- */
+.filtros {
+  display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.75rem;
+}
+.filtro {
+  min-height: 44px; padding: 0.5rem 1.1rem; border-radius: 999px;
+  border: 1px solid var(--border-strong); background: transparent;
+  color: var(--muted); font-weight: 600; font-size: 0.92rem; cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.filtro:hover { color: var(--text-strong); border-color: var(--accent); }
+.filtro[aria-pressed='true'] {
+  background: var(--accent); color: var(--accent-contrast); border-color: var(--accent);
+}
 
-.boton {
-  display: inline-block; padding: .6rem 1.2rem; border-radius: var(--radius);
-  background: var(--accent); color: var(--accent-contrast);
-  text-decoration: none; font-weight: 600;
+/* --------------------------------------------------------------------------
+   Habilidades
+   -------------------------------------------------------------------------- */
+.habilidad { margin-bottom: 1.5rem; }
+.habilidad:last-child { margin-bottom: 0; }
+.habilidad h3 { font-size: 1.02rem; margin-bottom: 0.6rem; }
+.habilidad .etiquetas { gap: 0.45rem; }
+.habilidad .etiqueta {
+  color: var(--text); background: var(--surface);
+  border: 1px solid var(--border); font-size: 0.82rem; padding: 0.28rem 0.75rem;
+}
+
+/* --------------------------------------------------------------------------
+   Página de detalle de proyecto
+   -------------------------------------------------------------------------- */
+.proyecto-volver {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  min-height: 44px; margin-bottom: 1.5rem;
+  color: var(--muted); text-decoration: none; font-weight: 500;
+}
+.proyecto-volver:hover { color: var(--accent); }
+
+.proyecto-cabecera {
+  border-bottom: 1px solid var(--border); padding-bottom: 2rem; margin-bottom: 2rem;
+}
+.proyecto-cabecera h1 { font-size: clamp(1.9rem, 5vw, 2.75rem); margin-top: 0.9rem; }
+.proyecto-lead { color: var(--muted); font-size: 1.15rem; margin-top: 0.9rem; max-width: 60ch; }
+
+.proyecto-datos { display: flex; flex-wrap: wrap; gap: 0.5rem 2.5rem; margin: 1.25rem 0; }
+.proyecto-datos dl { margin: 0; }
+.proyecto-datos dt {
+  font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em;
+  color: var(--muted); font-weight: 600;
+}
+.proyecto-datos dd { margin: 0.1rem 0 0; font-weight: 600; color: var(--text-strong); }
+
+.proyecto-enlaces { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 1.5rem; }
+
+/* Cuerpo markdown con lectura cómoda */
+.proyecto-cuerpo { max-width: 70ch; }
+.proyecto-cuerpo h2 {
+  font-size: 1.45rem; margin: 2.25rem 0 0.85rem;
+  padding-top: 0.25rem;
+}
+.proyecto-cuerpo h3 { font-size: 1.18rem; margin: 1.75rem 0 0.6rem; }
+.proyecto-cuerpo p { color: var(--text); margin: 0 0 1.1rem; }
+.proyecto-cuerpo ul, .proyecto-cuerpo ol { padding-left: 1.4rem; margin: 0 0 1.1rem; }
+.proyecto-cuerpo li { margin: 0.35rem 0; }
+.proyecto-cuerpo a { font-weight: 500; }
+.proyecto-cuerpo code {
+  font-family: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace;
+  font-size: 0.88em; background: var(--bg-alt); padding: 0.1rem 0.35rem;
+  border-radius: 5px; border: 1px solid var(--border);
+}
+.proyecto-cuerpo pre {
+  background: var(--bg-alt); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1rem; overflow-x: auto;
+}
+.proyecto-cuerpo pre code { background: none; border: none; padding: 0; }
+.proyecto-cuerpo img { max-width: 100%; border-radius: var(--radius); }
+
+/* --------------------------------------------------------------------------
+   Animaciones al hacer scroll (solo se ocultan cuando JS está activo)
+   -------------------------------------------------------------------------- */
+.revelar {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.revelar.visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .revelar { opacity: 1; transform: none; transition: none; }
+}
+
+/* --------------------------------------------------------------------------
+   Pie de página
+   -------------------------------------------------------------------------- */
+.pie {
+  border-top: 1px solid var(--border); padding-block: 1.75rem;
+  color: var(--muted); font-size: 0.9rem;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+@media (max-width: 44rem) {
+  .cabecera nav {
+    display: none;
+    position: absolute; top: 100%; left: 0; right: 0;
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    padding: 0.5rem 1rem 0.85rem; box-shadow: var(--shadow-md);
+  }
+  .cabecera nav.abierto { display: block; }
+  .cabecera nav ul { flex-direction: column; gap: 0.15rem; align-items: stretch; }
+  .cabecera nav a { min-height: 48px; padding: 0 0.75rem; width: 100%; }
+  .menu-toggle { display: inline-flex; }
+
+  .rejilla, .rejilla.destacadas { grid-template-columns: 1fr; }
+  .hero-acciones .boton { flex: 1 1 auto; }
+  .proyecto-enlaces .boton { flex: 1 1 auto; }
 }

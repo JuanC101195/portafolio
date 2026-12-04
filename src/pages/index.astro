@@ -6,54 +6,76 @@ import SobreMi from '../components/SobreMi.astro';
 import Contacto from '../components/Contacto.astro';
 import TarjetaProyecto from '../components/TarjetaProyecto.astro';
 
-const todos = await getCollection('proyectos');
-const destacados = todos
-  .filter((p) => p.data.destacado)
-  .sort((a, b) => b.data.anio - a.data.anio);
-const categorias = [
+const todos = (await getCollection('proyectos')).sort(
+  (a, b) => b.data.anio - a.data.anio
+);
+const destacados = todos.filter((p) => p.data.destacado);
+
+const filtros = [
+  { clave: 'todos', nombre: 'Todos' },
   { clave: 'universidad', nombre: 'Universidad' },
   { clave: 'empresa', nombre: 'Empresa' },
-  { clave: 'personal', nombre: 'Personales' },
-] as const;
+  { clave: 'personal', nombre: 'Personal' },
+];
 ---
-<Base>
-  <section class="hero contenedor">
-    <h1>Juan Esteban Cardozo Rivera</h1>
-    <p>
-      Desarrollador full stack con enfoque en datos e inteligencia artificial.
-      Aquí encuentras proyectos reales de universidad, trabajo y desarrollo personal.
-    </p>
-    <a class="boton" href="#proyectos">Ver proyectos</a>
-  </section>
 
-  <SobreMi />
-  <Habilidades />
+<Base>
+  <section class="hero" aria-labelledby="hero-titulo">
+    <div class="contenedor">
+      <p class="hero-tagline">Desarrollador Full Stack + Datos e IA</p>
+      <h1 id="hero-titulo">Juan Esteban Cardozo Rivera</h1>
+      <p class="hero-desc">
+        Construyo aplicaciones web y móviles, tableros de datos y soluciones con
+        inteligencia artificial, cuidando la calidad del código y la experiencia
+        de quien las usa.
+      </p>
+      <div class="hero-acciones">
+        <a class="boton" href="#proyectos">Ver proyectos</a>
+        <a
+          class="boton boton-secundario"
+          href="https://linkedin.com/in/juancardozor"
+          rel="noopener"
+        >
+          LinkedIn
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7"></path>
+            <path d="M8 7h9v9"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
 
   <section class="seccion" id="proyectos" aria-labelledby="proyectos-titulo">
     <div class="contenedor">
-      <h2 id="proyectos-titulo">Proyectos destacados</h2>
-            <ul class="rejilla">
+      <h2 class="titulo-seccion" id="proyectos-titulo">Proyectos destacados</h2>
+      <ul class="rejilla destacadas">
         {destacados.map((p) => <TarjetaProyecto proyecto={p} />)}
       </ul>
     </div>
   </section>
 
-  <section class="seccion alt" aria-labelledby="todos-titulo">
+  <SobreMi />
+  <Habilidades />
+
+  <section class="seccion alt" id="todos" aria-labelledby="todos-titulo">
     <div class="contenedor">
-      <h2 id="todos-titulo">Todos los proyectos</h2>
-      {categorias.map((c) => {
-        const lista = todos
-          .filter((p) => p.data.categoria === c.clave)
-          .sort((a, b) => b.data.anio - a.data.anio);
-        return lista.length > 0 && (
-          <>
-            <h3>{c.nombre}</h3>
-            <ul class="rejilla">
-              {lista.map((p) => <TarjetaProyecto proyecto={p} />)}
-            </ul>
-          </>
-        );
-      })}
+      <h2 class="titulo-seccion" id="todos-titulo">Todos los proyectos</h2>
+      <div class="filtros" role="group" aria-label="Filtrar proyectos por categoría">
+        {filtros.map((f) => (
+          <button
+            class="filtro"
+            type="button"
+            aria-pressed={f.clave === 'todos' ? 'true' : 'false'}
+            data-filtro={f.clave}
+          >
+            {f.nombre}
+          </button>
+        ))}
+      </div>
+      <ul class="rejilla" data-lista-proyectos>
+        {todos.map((p) => <TarjetaProyecto proyecto={p} />)}
+      </ul>
     </div>
   </section>
 
