@@ -1,0 +1,16 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props { proyecto: CollectionEntry<'proyectos'>; }
+const { proyecto } = Astro.props;
+const { titulo, resumen, stack, anio } = proyecto.data;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<li class="tarjeta">
+  <h3><a href={`${base}/proyectos/${proyecto.id}/`}>{titulo}</a></h3>
+  <p>{resumen}</p>
+  <ul class="etiquetas" aria-label="Tecnologías">
+    {stack.slice(0, 5).map((t) => <li class="etiqueta">{t}</li>)}
+  </ul>
+  <small>{anio}</small>
+</li>

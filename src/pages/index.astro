@@ -1,0 +1,68 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Habilidades from '../components/Habilidades.astro';
+import TarjetaProyecto from '../components/TarjetaProyecto.astro';
+
+const todos = await getCollection('proyectos');
+const destacados = todos
+  .filter((p) => p.data.destacado)
+  .sort((a, b) => b.data.anio - a.data.anio);
+const categorias = [
+  { clave: 'universidad', nombre: 'Universidad' },
+  { clave: 'empresa', nombre: 'Empresa' },
+  { clave: 'personal', nombre: 'Personales' },
+] as const;
+---
+<Base>
+  <section class="hero contenedor">
+    <h1>Juan Esteban Cardozo Rivera</h1>
+    <p>
+      Desarrollador full stack con enfoque en datos e inteligencia artificial.
+      Aquí encuentras proyectos reales de universidad, trabajo y desarrollo personal.
+    </p>
+    <!-- TODO: Juan revisa y ajusta esta presentación. -->
+    <a class="boton" href="#proyectos">Ver proyectos</a>
+  </section>
+
+  <Habilidades />
+
+  <section class="seccion" id="proyectos" aria-labelledby="proyectos-titulo">
+    <div class="contenedor">
+      <h2 id="proyectos-titulo">Proyectos destacados</h2>
+      {destacados.length === 0 && <p>TODO: marcar proyectos como destacados.</p>}
+      <ul class="rejilla">
+        {destacados.map((p) => <TarjetaProyecto proyecto={p} />)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="seccion alt" aria-labelledby="todos-titulo">
+    <div class="contenedor">
+      <h2 id="todos-titulo">Todos los proyectos</h2>
+      {categorias.map((c) => {
+        const lista = todos
+          .filter((p) => p.data.categoria === c.clave)
+          .sort((a, b) => b.data.anio - a.data.anio);
+        return lista.length > 0 && (
+          <>
+            <h3>{c.nombre}</h3>
+            <ul class="rejilla">
+              {lista.map((p) => <TarjetaProyecto proyecto={p} />)}
+            </ul>
+          </>
+        );
+      })}
+    </div>
+  </section>
+
+  <section class="seccion" id="contacto" aria-labelledby="contacto-titulo">
+    <div class="contenedor">
+      <h2 id="contacto-titulo">Contacto</h2>
+      <p>
+        <a href="https://linkedin.com/in/juancardozor" rel="noopener">LinkedIn: linkedin.com/in/juancardozor</a>
+      </p>
+      <!-- TODO: Juan define qué medio de contacto adicional publicar (correo, etc.). -->
+    </div>
+  </section>
+</Base>

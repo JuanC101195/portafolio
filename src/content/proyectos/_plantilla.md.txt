@@ -1,0 +1,19 @@
+---
+titulo: "Título del proyecto"
+resumen: "Una o dos frases."
+categoria: universidad   # universidad | empresa | personal
+stack: ["Tecnología 1", "Tecnología 2"]
+rol: "Rol de Juan"
+anio: 2026
+enlaces:
+  repo: "https://github.com/usuario/repo"   # opcional
+destacado: false
+---
+
+## Problema
+
+## Solución
+
+## Tecnologías
+
+## Impacto

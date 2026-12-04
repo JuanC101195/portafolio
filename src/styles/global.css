@@ -1,0 +1,96 @@
+:root {
+  --bg: #ffffff;
+  --bg-alt: #f3f5f9;
+  --text: #1a1f2b;
+  --muted: #4a5568;
+  --accent: #1d4ed8;
+  --accent-contrast: #ffffff;
+  --border: #d9dee8;
+  --radius: 10px;
+  --max: 64rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1420;
+    --bg-alt: #171e2e;
+    --text: #e8ecf4;
+    --muted: #aab4c8;
+    --accent: #7aa2ff;
+    --accent-contrast: #0f1420;
+    --border: #2a344a;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+}
+
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+h1, h2, h3 { line-height: 1.25; }
+
+.contenedor { width: min(100% - 2rem, var(--max)); margin-inline: auto; }
+.seccion { padding-block: 3rem; }
+.seccion.alt { background: var(--bg-alt); }
+
+.saltar {
+  position: absolute; left: -999px; top: 0;
+  background: var(--accent); color: var(--accent-contrast);
+  padding: .5rem 1rem; z-index: 10;
+}
+.saltar:focus { left: 0; }
+
+/* Cabecera */
+.cabecera { border-bottom: 1px solid var(--border); }
+.cabecera .contenedor {
+  display: flex; flex-wrap: wrap; gap: .75rem 1.5rem;
+  align-items: center; justify-content: space-between; padding-block: 1rem;
+}
+.cabecera .marca { font-weight: 700; text-decoration: none; color: var(--text); }
+.cabecera nav ul { display: flex; gap: 1.25rem; list-style: none; margin: 0; padding: 0; }
+.cabecera nav a { text-decoration: none; color: var(--muted); }
+.cabecera nav a:hover { color: var(--accent); }
+
+.pie { border-top: 1px solid var(--border); padding-block: 1.5rem; color: var(--muted); font-size: .9rem; }
+
+/* Tarjetas de proyecto */
+.rejilla {
+  display: grid; gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  list-style: none; padding: 0; margin: 0;
+}
+.tarjeta {
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.25rem;
+  display: flex; flex-direction: column; gap: .5rem;
+}
+.tarjeta h3 { margin: 0; font-size: 1.1rem; }
+.tarjeta p { margin: 0; color: var(--muted); }
+.etiquetas { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; padding: 0; margin: 0; }
+.etiqueta {
+  font-size: .8rem; padding: .1rem .6rem; border-radius: 999px;
+  border: 1px solid var(--border); color: var(--muted);
+}
+
+.hero { padding-block: 4rem 3rem; }
+.hero h1 { font-size: clamp(2rem, 6vw, 3rem); margin: 0 0 .5rem; }
+.hero p { max-width: 42rem; color: var(--muted); font-size: 1.1rem; }
+
+.boton {
+  display: inline-block; padding: .6rem 1.2rem; border-radius: var(--radius);
+  background: var(--accent); color: var(--accent-contrast);
+  text-decoration: none; font-weight: 600;
+}

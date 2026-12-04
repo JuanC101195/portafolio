@@ -1,0 +1,46 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  titulo?: string;
+  descripcion?: string;
+}
+
+const {
+  titulo = 'Juan Esteban Cardozo Rivera — Portafolio',
+  descripcion = 'Portafolio de Juan Esteban Cardozo Rivera: desarrollo full stack, datos e inteligencia artificial.',
+} = Astro.props;
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={descripcion} />
+    <meta name="color-scheme" content="light dark" />
+    <title>{titulo}</title>
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <header class="cabecera">
+      <div class="contenedor">
+        <a class="marca" href={`${base}/`}>Juan Esteban Cardozo</a>
+        <nav aria-label="Principal">
+          <ul>
+            <li><a href={`${base}/#habilidades`}>Habilidades</a></li>
+            <li><a href={`${base}/#proyectos`}>Proyectos</a></li>
+            <li><a href={`${base}/#contacto`}>Contacto</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="contenido">
+      <slot />
+    </main>
+    <footer class="pie">
+      <div class="contenedor">© {new Date().getFullYear()} Juan Esteban Cardozo Rivera</div>
+    </footer>
+  </body>
+</html>
